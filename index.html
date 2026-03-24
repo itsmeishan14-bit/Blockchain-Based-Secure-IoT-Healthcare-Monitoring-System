@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="HealthChain - Blockchain-Based Secure IoT Healthcare Monitoring System. Secure login to access real-time patient health data.">
+    <title>HealthChain — Secure Healthcare Login</title>
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+</head>
+
+<body>
+    <!-- Toast container -->
+    <div id="toastContainer"></div>
+
+    <div class="auth-container">
+        <!-- Left Panel - Branding -->
+        <div class="auth-left">
+            <div class="floating-elements">
+                <div class="float-particle"></div>
+                <div class="float-particle"></div>
+                <div class="float-particle"></div>
+                <div class="float-particle"></div>
+                <div class="float-particle"></div>
+                <div class="float-particle"></div>
+            </div>
+            <div class="brand-content">
+                <div class="brand-icon">🏥</div>
+                <h1 class="brand-title">HealthChain</h1>
+                <p class="brand-subtitle">
+                    Blockchain-powered IoT healthcare monitoring.
+                    Secure, transparent, and real-time patient data management.
+                </p>
+                <div class="feature-cards">
+                    <div class="feature-card">
+                        <div class="feature-icon blockchain">🔗</div>
+                        <div class="feature-text">
+                            <h4>Blockchain Security</h4>
+                            <p>Tamper-proof medical records with SHA-256 hashing</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon iot">📡</div>
+                        <div class="feature-text">
+                            <h4>IoT Integration</h4>
+                            <p>Real-time vitals from wearable sensors & devices</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon health">💊</div>
+                        <div class="feature-text">
+                            <h4>Smart Monitoring</h4>
+                            <p>AI-driven alerts for critical health anomalies</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="blockchain-visual">
+                    <div class="chain-block">B1</div>
+                    <div class="chain-link"></div>
+                    <div class="chain-block">B2</div>
+                    <div class="chain-link"></div>
+                    <div class="chain-block">B3</div>
+                    <div class="chain-link"></div>
+                    <div class="chain-block">B4</div>
+                    <div class="chain-link"></div>
+                    <div class="chain-block">B5</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel - Auth Form -->
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <!-- Login Header -->
+                <div class="form-header" id="loginHeader">
+                    <h2>Welcome back 👋</h2>
+                    <p>Sign in to your HealthChain account. <a id="showSignup">Create an account</a></p>
+                </div>
+                <!-- Signup Header -->
+                <div class="form-header hidden" id="signupHeader">
+                    <h2>Get started 🚀</h2>
+                    <p>Create your HealthChain account. <a id="showLogin">Already have an account?</a></p>
+                </div>
+
+                <div class="auth-card">
+                    <!-- ===== LOGIN FORM ===== -->
+                    <form class="auth-form" id="loginForm" autocomplete="off">
+                        <div class="input-group">
+                            <label for="loginEmail">Email Address</label>
+                            <div class="input-wrapper">
+                                <input type="email" id="loginEmail" placeholder="you@healthcare.org"
+                                    value="demo@healthcare.org" required>
+                                <span class="input-icon">📧</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="loginPassword">Password</label>
+                            <div class="input-wrapper">
+                                <input type="password" id="loginPassword" placeholder="Enter your password"
+                                    value="demo123" required>
+                                <span class="input-icon">🔒</span>
+                                <button type="button" class="password-toggle">👁️</button>
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox" id="rememberMe"> Remember me
+                            </label>
+                            <a class="forgot-link" id="forgotLink">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="btn-submit" id="loginBtn">
+                            <span class="btn-text">Sign In to Dashboard</span>
+                            <span class="btn-loader">
+                                <span class="loader-dot"></span>
+                                <span class="loader-dot"></span>
+                                <span class="loader-dot"></span>
+                            </span>
+                        </button>
+
+                        <div class="divider">or</div>
+
+                        <p class="terms-text">
+                            By signing in, you agree to HealthChain's
+                            <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                        </p>
+                    </form>
+
+                    <!-- ===== SIGNUP FORM ===== -->
+                    <form class="auth-form hidden" id="signupForm" autocomplete="off">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="signupName">Full Name</label>
+                                <div class="input-wrapper">
+                                    <input type="text" id="signupName" placeholder="Dr. Jane Doe" required>
+                                    <span class="input-icon">👤</span>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="signupRole">Role</label>
+                                <div class="input-wrapper">
+                                    <select id="signupRole" required>
+                                        <option value="" disabled selected>Select role</option>
+                                        <option value="doctor">Doctor</option>
+                                        <option value="nurse">Nurse</option>
+                                        <option value="admin">Administrator</option>
+                                        <option value="technician">Lab Technician</option>
+                                        <option value="patient">Patient</option>
+                                    </select>
+                                    <span class="input-icon">🏷️</span>
+                                    <span class="select-arrow">▼</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="signupEmail">Email Address</label>
+                            <div class="input-wrapper">
+                                <input type="email" id="signupEmail" placeholder="you@healthcare.org" required>
+                                <span class="input-icon">📧</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="signupPassword">Password</label>
+                            <div class="input-wrapper">
+                                <input type="password" id="signupPassword" placeholder="Min. 6 characters" required>
+                                <span class="input-icon">🔒</span>
+                                <button type="button" class="password-toggle">👁️</button>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar"></div>
+                                <div class="strength-bar"></div>
+                                <div class="strength-bar"></div>
+                                <div class="strength-bar"></div>
+                            </div>
+                            <div class="strength-text"></div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="signupConfirm">Confirm Password</label>
+                            <div class="input-wrapper">
+                                <input type="password" id="signupConfirm" placeholder="Re-enter password" required>
+                                <span class="input-icon">🔒</span>
+                                <button type="button" class="password-toggle">👁️</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit" id="signupBtn">
+                            <span class="btn-text">Create Account</span>
+                            <span class="btn-loader">
+                                <span class="loader-dot"></span>
+                                <span class="loader-dot"></span>
+                                <span class="loader-dot"></span>
+                            </span>
+                        </button>
+
+                        <p class="terms-text">
+                            By creating an account, you agree to HealthChain's
+                            <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="forgot-modal" id="forgotModal">
+        <div class="forgot-modal-content">
+            <button class="forgot-close" id="forgotClose">✕</button>
+            <div class="forgot-icon">🔑</div>
+            <h3>Reset Password</h3>
+            <p>Enter your email address and we'll send you instructions to reset your password.</p>
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <input type="email" id="forgotEmail" placeholder="Enter your email">
+                    <span class="input-icon">📧</span>
+                </div>
+            </div>
+            <button class="btn-submit" id="forgotSubmit">
+                <span class="btn-text">Send Reset Link</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

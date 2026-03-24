@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="HealthChain Dashboard - Real-time IoT health monitoring with blockchain security.">
+    <title>HealthChain — Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+</head>
+
+<body>
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">🏥</div>
+            <div class="sidebar-brand">
+                <h2>HealthChain</h2>
+                <span>IoT Healthcare</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Main</div>
+            <a class="nav-item active" data-page="dashboard">
+                <span class="nav-icon">📊</span> Dashboard
+            </a>
+            <a class="nav-item" data-page="patients">
+                <span class="nav-icon">🏥</span> Patients
+                <span class="nav-badge" id="patientBadge">5</span>
+            </a>
+            <a class="nav-item" data-page="devices">
+                <span class="nav-icon">📡</span> IoT Devices
+                <span class="nav-badge device-badge" id="deviceBadge">6</span>
+            </a>
+            <a class="nav-item" data-page="analytics">
+                <span class="nav-icon">📈</span> Analytics
+            </a>
+
+            <div class="nav-section-label">Wellness</div>
+            <a class="nav-item" data-page="doctors">
+                <span class="nav-icon">👨‍⚕️</span> Doctor Consult
+            </a>
+            <a class="nav-item" data-page="diet">
+                <span class="nav-icon">🥗</span> Diet Plan
+            </a>
+            <a class="nav-item" data-page="healthplan">
+                <span class="nav-icon">🎯</span> Health Plan
+            </a>
+            <a class="nav-item" data-page="activity">
+                <span class="nav-icon">🏃</span> Activity Tracker
+            </a>
+
+            <div class="nav-section-label">Records</div>
+            <a class="nav-item" data-page="history">
+                <span class="nav-icon">📜</span> Health History
+            </a>
+            <a class="nav-item" data-page="blockchain">
+                <span class="nav-icon">🔗</span> Blockchain Log
+            </a>
+            <a class="nav-item" data-page="audit">
+                <span class="nav-icon">📋</span> Audit Trail
+            </a>
+
+            <div class="nav-section-label">Account</div>
+            <a class="nav-item" data-page="settings">
+                <span class="nav-icon">⚙️</span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">U</div>
+                <div class="user-info">
+                    <div class="name">User</div>
+                    <div class="role">Doctor</div>
+                </div>
+                <button class="logout-btn" id="logoutBtn" title="Logout">🚪</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===== SIDEBAR OVERLAY (for mobile) ===== -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-left">
+                <button class="hamburger" id="hamburgerBtn">☰</button>
+                <h1 class="page-title">📊 Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="chain-status">
+                    <div class="dot"></div>
+                    <span id="chainStatusText">Blockchain Active</span>
+                </div>
+                <button class="header-btn" id="searchBtn" title="Search">
+                    🔍
+                </button>
+                <button class="header-btn" id="notifBtn" title="Notifications">
+                    🔔
+                    <span class="notif-dot" id="notifDot"></span>
+                </button>
+                <button class="header-btn" id="exportBtn" title="Export Data">
+                    📥
+                </button>
+            </div>
+        </header>
+
+        <!-- ===== SEARCH OVERLAY ===== -->
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search patients, devices, blockchain..."
+                        autocomplete="off">
+                    <button class="search-close" id="searchClose">✕</button>
+                </div>
+                <div class="search-results" id="searchResults">
+                    <div class="search-empty">Type to search across all data...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== NOTIFICATION PANEL ===== -->
+        <div class="notif-panel" id="notifPanel">
+            <div class="notif-panel-header">
+                <h3>🔔 Notifications</h3>
+                <button class="notif-clear" id="notifClearAll">Clear All</button>
+            </div>
+            <div class="notif-panel-body" id="notifPanelBody">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+
+        <div class="page-content">
+            <!-- ===== DASHBOARD PAGE ===== -->
+            <section class="page-section active" id="page-dashboard">
+                <!-- Vital Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card heart">
+                        <div class="stat-header">
+                            <span class="stat-label">Heart Rate</span>
+                            <span class="stat-icon">❤️</span>
+                        </div>
+                        <div class="stat-value"><span id="vital-hr">72</span> <span class="unit">BPM</span></div>
+                        <div class="stat-change" id="hr-change">
+                            <span class="change-arrow">↑</span>
+                            <span class="change-text">2.3% from last reading</span>
+                        </div>
+                    </div>
+                    <div class="stat-card spo2">
+                        <div class="stat-header">
+                            <span class="stat-label">SpO₂ Level</span>
+                            <span class="stat-icon">🫁</span>
+                        </div>
+                        <div class="stat-value"><span id="vital-spo2">98</span><span class="unit">%</span></div>
+                        <div class="stat-change" id="spo2-change">
+                            <span class="change-arrow">—</span>
+                            <span class="change-text">Stable</span>
+                        </div>
+                    </div>
+                    <div class="stat-card bp">
+                        <div class="stat-header">
+                            <span class="stat-label">Blood Pressure</span>
+                            <span class="stat-icon">🩺</span>
+                        </div>
+                        <div class="stat-value"><span id="vital-bp">120/80</span> <span class="unit">mmHg</span></div>
+                        <div class="stat-change" id="bp-change">
+                            <span class="change-arrow">↑</span>
+                            <span class="change-text">Normal range</span>
+                        </div>
+                    </div>
+                    <div class="stat-card temp">
+                        <div class="stat-header">
+                            <span class="stat-label">Temperature</span>
+                            <span class="stat-icon">🌡️</span>
+                        </div>
+                        <div class="stat-value"><span id="vital-temp">36.6</span><span class="unit">°C</span></div>
+                        <div class="stat-change" id="temp-change">
+                            <span class="change-arrow">—</span>
+                            <span class="change-text">Normal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart + Alerts -->
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">❤️ Heart Rate Trend</span>
+                            <div class="card-actions">
+                                <button class="card-action-btn active" data-chart="hr" data-range="live">Live</button>
+                                <button class="card-action-btn" data-chart="hr" data-range="1h">1H</button>
+                                <button class="card-action-btn" data-chart="hr" data-range="24h">24H</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="heartRateCanvas" class="chart-canvas"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">🚨 Recent Alerts</span>
+                            <button class="card-action-btn" id="clearAlerts">Clear</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="alerts-list" id="alertsList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SpO2 Chart + Device Summary -->
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">🫁 SpO₂ Trend</span>
+                            <div class="card-actions">
+                                <button class="card-action-btn active" data-chart="spo2" data-range="live">Live</button>
+                                <button class="card-action-btn" data-chart="spo2" data-range="1h">1H</button>
+                                <button class="card-action-btn" data-chart="spo2" data-range="24h">24H</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="spo2Canvas" class="chart-canvas"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">📡 IoT Device Status</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="devices-summary">
+                                <div class="device-summary-card">
+                                    <div class="device-count online" id="online-count">4</div>
+                                    <div class="device-label">Online</div>
+                                </div>
+                                <div class="device-summary-card">
+                                    <div class="device-count offline" id="offline-count">1</div>
+                                    <div class="device-label">Offline</div>
+                                </div>
+                                <div class="device-summary-card">
+                                    <div class="device-count maintenance" id="maintenance-count">1</div>
+                                    <div class="device-label">Maintenance</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">🕐 Recent Activity</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-timeline" id="activityTimeline"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== PATIENTS PAGE ===== -->
+            <section class="page-section" id="page-patients">
+                <div class="section-header">
+                    <h2 class="section-title">Patient Records</h2>
+                    <div class="section-actions">
+                        <div class="search-inline">
+                            <span>🔍</span>
+                            <input type="text" id="patientSearch" placeholder="Search patients...">
+                        </div>
+                        <button class="btn-primary" id="addPatientBtn">➕ Add Patient</button>
+                    </div>
+                </div>
+                <div class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Condition</th>
+                                <th>Blockchain</th>
+                                <th>Device</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ===== IoT DEVICES PAGE ===== -->
+            <section class="page-section" id="page-devices">
+                <div class="section-header">
+                    <h2 class="section-title">Connected IoT Devices</h2>
+                    <div class="section-actions">
+                        <button class="btn-secondary" id="refreshDevicesBtn">🔄 Refresh</button>
+                        <button class="btn-primary" id="registerDeviceBtn">📡 Register Device</button>
+                    </div>
+                </div>
+                <div class="devices-grid" id="devicesGrid"></div>
+            </section>
+
+            <!-- ===== ANALYTICS PAGE ===== -->
+            <section class="page-section" id="page-analytics">
+                <div class="section-header">
+                    <h2 class="section-title">Health Analytics</h2>
+                </div>
+                <div class="analytics-grid">
+                    <div class="card analytics-card">
+                        <div class="card-header">
+                            <span class="card-title">📊 Vital Statistics Summary</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="analytics-stats">
+                                <div class="analytics-stat-item">
+                                    <div class="analytics-stat-label">Avg Heart Rate</div>
+                                    <div class="analytics-stat-value" id="avg-hr">72 BPM</div>
+                                    <div class="analytics-stat-bar">
+                                        <div class="bar-fill"
+                                            style="width:72%; background: linear-gradient(90deg, #ef4444, #f97316);">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="analytics-stat-item">
+                                    <div class="analytics-stat-label">Avg SpO₂</div>
+                                    <div class="analytics-stat-value" id="avg-spo2">98%</div>
+                                    <div class="analytics-stat-bar">
+                                        <div class="bar-fill"
+                                            style="width:98%; background: linear-gradient(90deg, #3b82f6, #06b6d4);">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="analytics-stat-item">
+                                    <div class="analytics-stat-label">Avg Temperature</div>
+                                    <div class="analytics-stat-value" id="avg-temp">36.6°C</div>
+                                    <div class="analytics-stat-bar">
+                                        <div class="bar-fill"
+                                            style="width:66%; background: linear-gradient(90deg, #06d6a0, #10b981);">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="analytics-stat-item">
+                                    <div class="analytics-stat-label">Compliance Rate</div>
+                                    <div class="analytics-stat-value">94%</div>
+                                    <div class="analytics-stat-bar">
+                                        <div class="bar-fill"
+                                            style="width:94%; background: linear-gradient(90deg, #8b5cf6, #a855f7);">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card analytics-card">
+                        <div class="card-header">
+                            <span class="card-title">🏥 Patient Distribution</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="distribution-chart" id="distributionChart"></div>
+                        </div>
+                    </div>
+                    <div class="card analytics-card full-width">
+                        <div class="card-header">
+                            <span class="card-title">📉 Weekly Health Score Trend</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="weeklyCanvas" class="chart-canvas"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== BLOCKCHAIN LOG PAGE ===== -->
+            <section class="page-section" id="page-blockchain">
+                <div class="section-header">
+                    <h2 class="section-title">Blockchain Transaction Log</h2>
+                    <div class="section-actions">
+                        <button class="btn-secondary" id="verifyChainBtn">✅ Verify Chain Integrity</button>
+                        <button class="btn-primary" id="exportChainBtn">📥 Export Chain</button>
+                    </div>
+                </div>
+
+                <div class="blockchain-stats">
+                    <div class="bc-stat">
+                        <div class="bc-stat-value" id="bc-total-blocks">0</div>
+                        <div class="bc-stat-label">Total Blocks</div>
+                    </div>
+                    <div class="bc-stat">
+                        <div class="bc-stat-value" id="bc-patient-records">0</div>
+                        <div class="bc-stat-label">Patient Records</div>
+                    </div>
+                    <div class="bc-stat">
+                        <div class="bc-stat-value" id="bc-vitals-records">0</div>
+                        <div class="bc-stat-label">Vitals Updates</div>
+                    </div>
+                    <div class="bc-stat">
+                        <div class="bc-stat-value" id="bc-device-events">0</div>
+                        <div class="bc-stat-label">Device Events</div>
+                    </div>
+                </div>
+
+                <!-- Chain Visual -->
+                <div class="card" style="margin-bottom: 22px">
+                    <div class="card-header">
+                        <span class="card-title">🔗 Chain Visualization</span>
+                        <span class="chain-integrity-badge" id="chainIntegrityBadge">⏳ Unverified</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="block-chain-visual" id="chainVisual"></div>
+                    </div>
+                </div>
+
+                <!-- Block Table -->
+                <div class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Block</th>
+                                <th>Type</th>
+                                <th>Hash</th>
+                                <th>Prev Hash</th>
+                                <th>Timestamp</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="blockchainTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ===== AUDIT TRAIL PAGE ===== -->
+            <section class="page-section" id="page-audit">
+                <div class="section-header">
+                    <h2 class="section-title">Audit Trail</h2>
+                    <button class="btn-secondary" id="exportAuditBtn">📥 Export Audit Log</button>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="audit-log" id="auditLog"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== DOCTOR CONSULTATION PAGE ===== -->
+            <section class="page-section" id="page-doctors">
+                <div class="section-header">
+                    <h2 class="section-title">👨‍⚕️ Doctor Consultation</h2>
+                    <button class="btn-primary" id="bookAppointmentBtn">📅 Book Appointment</button>
+                </div>
+
+                <div class="consult-banner">
+                    <div class="consult-banner-text">
+                        <h3>Need Expert Guidance?</h3>
+                        <p>Connect with our specialist doctors for personalized healthcare advice. Available via video
+                            call, voice call, or chat.</p>
+                    </div>
+                    <div class="consult-banner-icon">🩺</div>
+                </div>
+
+                <div class="doctors-grid" id="doctorsGrid"></div>
+
+                <!-- Upcoming Appointments -->
+                <div class="card" style="margin-top:22px">
+                    <div class="card-header">
+                        <span class="card-title">📅 Your Appointments</span>
+                        <span class="card-title" style="font-size:0.78rem;color:var(--text-muted)">Upcoming &
+                            Past</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="appointmentsList" class="appointments-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== DIET PLAN PAGE ===== -->
+            <section class="page-section" id="page-diet">
+                <div class="section-header">
+                    <h2 class="section-title">🥗 Customized Diet Plan</h2>
+                    <button class="btn-primary" id="generateDietBtn">✨ Generate Plan</button>
+                </div>
+
+                <!-- BMI Calculator -->
+                <div class="card" style="margin-bottom:22px">
+                    <div class="card-header">
+                        <span class="card-title">📐 BMI Calculator & Profile</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="bmi-grid">
+                            <div class="bmi-inputs">
+                                <div class="form-row-modal">
+                                    <div class="input-group">
+                                        <label for="dietWeight">Weight (kg)</label>
+                                        <input type="number" id="dietWeight" placeholder="70" min="20" max="300">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="dietHeight">Height (cm)</label>
+                                        <input type="number" id="dietHeight" placeholder="170" min="80" max="250">
+                                    </div>
+                                </div>
+                                <div class="form-row-modal">
+                                    <div class="input-group">
+                                        <label for="dietAge">Age</label>
+                                        <input type="number" id="dietAge" placeholder="30" min="5" max="120">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="dietGoal">Goal</label>
+                                        <select id="dietGoal">
+                                            <option value="maintain">Maintain Weight</option>
+                                            <option value="lose">Weight Loss</option>
+                                            <option value="gain">Weight Gain</option>
+                                            <option value="muscle">Build Muscle</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="dietAllergy">Allergies / Restrictions</label>
+                                    <input type="text" id="dietAllergy" placeholder="e.g. Gluten, Lactose, Nuts...">
+                                </div>
+                                <button class="btn-primary" id="calcBmiBtn" style="margin-top:8px">📊 Calculate
+                                    BMI</button>
+                            </div>
+                            <div class="bmi-result" id="bmiResult">
+                                <div class="bmi-circle">
+                                    <div class="bmi-value" id="bmiValue">--</div>
+                                    <div class="bmi-label">BMI</div>
+                                </div>
+                                <div class="bmi-status" id="bmiStatus">Enter your details</div>
+                                <div class="bmi-calories" id="bmiCalories"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meal Plan -->
+                <div class="diet-plan-grid" id="dietPlanGrid">
+                    <div class="diet-empty">
+                        <div class="diet-empty-icon">🍽️</div>
+                        <h3>No Diet Plan Generated</h3>
+                        <p>Fill in your profile above and click "Generate Plan" to get a personalized diet
+                            recommendation.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== HEALTH PLAN PAGE ===== -->
+            <section class="page-section" id="page-healthplan">
+                <div class="section-header">
+                    <h2 class="section-title">🎯 Health Plan & Goals</h2>
+                    <button class="btn-primary" id="addGoalBtn">➕ Add Goal</button>
+                </div>
+
+                <!-- Health Score -->
+                <div class="health-score-card">
+                    <div class="health-score-left">
+                        <div class="health-score-ring" id="healthScoreRing">
+                            <svg viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.06)" stroke-width="10"
+                                    fill="none" />
+                                <circle cx="60" cy="60" r="52" stroke="url(#scoreGrad)" stroke-width="10" fill="none"
+                                    stroke-dasharray="327" stroke-dashoffset="65" stroke-linecap="round"
+                                    transform="rotate(-90 60 60)" id="scoreRingCircle" />
+                                <defs>
+                                    <linearGradient id="scoreGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#06d6a0" />
+                                        <stop offset="100%" stop-color="#3b82f6" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="health-score-number" id="healthScoreNum">80</div>
+                        </div>
+                        <div>
+                            <h3>Overall Health Score</h3>
+                            <p id="healthScoreLabel">Good — Keep it up!</p>
+                        </div>
+                    </div>
+                    <div class="health-score-breakdown">
+                        <div class="score-item"><span>Heart Health</span>
+                            <div class="score-bar">
+                                <div class="score-fill" style="width:85%;background:#ef4444"></div>
+                            </div><span>85%</span>
+                        </div>
+                        <div class="score-item"><span>Activity Level</span>
+                            <div class="score-bar">
+                                <div class="score-fill" style="width:72%;background:#f59e0b"></div>
+                            </div><span>72%</span>
+                        </div>
+                        <div class="score-item"><span>Nutrition</span>
+                            <div class="score-bar">
+                                <div class="score-fill" style="width:90%;background:#06d6a0"></div>
+                            </div><span>90%</span>
+                        </div>
+                        <div class="score-item"><span>Sleep Quality</span>
+                            <div class="score-bar">
+                                <div class="score-fill" style="width:68%;background:#8b5cf6"></div>
+                            </div><span>68%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goals -->
+                <div class="goals-grid" id="goalsGrid"></div>
+
+                <!-- Weekly Plan -->
+                <div class="card" style="margin-top:22px">
+                    <div class="card-header">
+                        <span class="card-title">📋 Weekly Wellness Checklist</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="checklist" id="wellnessChecklist"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ACTIVITY TRACKER PAGE ===== -->
+            <section class="page-section" id="page-activity">
+                <div class="section-header">
+                    <h2 class="section-title">🏃 Activity Tracker</h2>
+                    <button class="btn-primary" id="logActivityBtn">➕ Log Activity</button>
+                </div>
+
+                <!-- Today's Summary -->
+                <div class="activity-summary-grid">
+                    <div class="activity-summary-card">
+                        <div class="activity-summary-icon">👣</div>
+                        <div class="activity-summary-value" id="totalSteps">0</div>
+                        <div class="activity-summary-label">Steps Today</div>
+                        <div class="activity-summary-goal">Goal: 10,000</div>
+                        <div class="activity-progress">
+                            <div class="activity-progress-fill" id="stepsProgress"></div>
+                        </div>
+                    </div>
+                    <div class="activity-summary-card">
+                        <div class="activity-summary-icon">🔥</div>
+                        <div class="activity-summary-value" id="totalCalBurned">0</div>
+                        <div class="activity-summary-label">Calories Burned</div>
+                        <div class="activity-summary-goal">Goal: 500 kcal</div>
+                        <div class="activity-progress">
+                            <div class="activity-progress-fill" id="calProgress"
+                                style="background:linear-gradient(90deg,#f59e0b,#ef4444)"></div>
+                        </div>
+                    </div>
+                    <div class="activity-summary-card">
+                        <div class="activity-summary-icon">⏱️</div>
+                        <div class="activity-summary-value" id="totalDuration">0</div>
+                        <div class="activity-summary-label">Minutes Active</div>
+                        <div class="activity-summary-goal">Goal: 60 min</div>
+                        <div class="activity-progress">
+                            <div class="activity-progress-fill" id="durProgress"
+                                style="background:linear-gradient(90deg,#8b5cf6,#a855f7)"></div>
+                        </div>
+                    </div>
+                    <div class="activity-summary-card">
+                        <div class="activity-summary-icon">💧</div>
+                        <div class="activity-summary-value" id="totalWater">0</div>
+                        <div class="activity-summary-label">Glasses of Water</div>
+                        <div class="activity-summary-goal">Goal: 8 glasses</div>
+                        <div class="activity-progress">
+                            <div class="activity-progress-fill" id="waterProgress"
+                                style="background:linear-gradient(90deg,#3b82f6,#06b6d4)"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Log -->
+                <div class="card" style="margin-top:22px">
+                    <div class="card-header">
+                        <span class="card-title">📝 Activity Log</span>
+                        <button class="card-action-btn" id="clearActivityLog">Clear</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-log-list" id="activityLogList">
+                            <div class="diet-empty">
+                                <div class="diet-empty-icon">🏃</div>
+                                <h3>No Activities Logged</h3>
+                                <p>Click "Log Activity" to record your exercise, walks, or water intake.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== HEALTH HISTORY PAGE ===== -->
+            <section class="page-section" id="page-history">
+                <div class="section-header">
+                    <h2 class="section-title">📜 Health History</h2>
+                    <div class="section-actions">
+                        <select class="setting-input" id="historyFilter" style="width:150px">
+                            <option value="all">All Records</option>
+                            <option value="vitals">Vitals</option>
+                            <option value="activities">Activities</option>
+                            <option value="appointments">Appointments</option>
+                            <option value="diet">Diet Changes</option>
+                        </select>
+                        <button class="btn-secondary" id="exportHistoryBtn">📥 Export</button>
+                    </div>
+                </div>
+
+                <!-- Stats Overview -->
+                <div class="history-stats-row">
+                    <div class="history-stat">
+                        <div class="history-stat-num" id="histTotalRecords">0</div>
+                        <div class="history-stat-label">Total Records</div>
+                    </div>
+                    <div class="history-stat">
+                        <div class="history-stat-num" id="histDaysTracked">0</div>
+                        <div class="history-stat-label">Days Tracked</div>
+                    </div>
+                    <div class="history-stat">
+                        <div class="history-stat-num" id="histAppointments">0</div>
+                        <div class="history-stat-label">Appointments</div>
+                    </div>
+                    <div class="history-stat">
+                        <div class="history-stat-num" id="histActivities">0</div>
+                        <div class="history-stat-label">Activities</div>
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <div class="card">
+                    <div class="card-body">
+                        <div class="history-timeline" id="historyTimeline"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== SETTINGS PAGE ===== -->
+            <section class="page-section" id="page-settings">
+                <div class="section-header">
+                    <h2 class="section-title">Settings</h2>
+                    <button class="btn-primary" id="saveSettingsBtn">💾 Save Settings</button>
+                </div>
+
+                <div class="settings-grid">
+                    <!-- Profile -->
+                    <div class="settings-card">
+                        <h3>👤 Profile Information</h3>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Full Name</div>
+                            </div>
+                            <input class="setting-input" id="settingName" value="" placeholder="Your name">
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Email</div>
+                            </div>
+                            <input class="setting-input" id="settingEmail" value="" placeholder="your@email.com"
+                                disabled>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Role</div>
+                            </div>
+                            <input class="setting-input" id="settingRole" value="" disabled>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Member Since</div>
+                            </div>
+                            <input class="setting-input" id="settingJoined" value="" disabled>
+                        </div>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div class="settings-card">
+                        <h3>🔔 Notifications</h3>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Critical Alerts</div>
+                                <div class="setting-desc">Get notified for critical patient events</div>
+                            </div>
+                            <div class="toggle active" data-setting="critical-alerts"></div>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Device Offline Alerts</div>
+                                <div class="setting-desc">Alert when IoT devices go offline</div>
+                            </div>
+                            <div class="toggle active" data-setting="device-alerts"></div>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Vitals Summary</div>
+                                <div class="setting-desc">Daily summary of patient vitals</div>
+                            </div>
+                            <div class="toggle" data-setting="vitals-summary"></div>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Blockchain Alerts</div>
+                                <div class="setting-desc">Notify on new blockchain records</div>
+                            </div>
+                            <div class="toggle active" data-setting="bc-alerts"></div>
+                        </div>
+                    </div>
+
+                    <!-- Security -->
+                    <div class="settings-card">
+                        <h3>🔒 Security</h3>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Two-Factor Authentication</div>
+                                <div class="setting-desc">Add extra layer of security</div>
+                            </div>
+                            <div class="toggle" data-setting="2fa"></div>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Blockchain Verification</div>
+                                <div class="setting-desc">Verify all records on chain</div>
+                            </div>
+                            <div class="toggle active" data-setting="bc-verify"></div>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Session Timeout</div>
+                                <div class="setting-desc">Auto-logout after inactivity</div>
+                            </div>
+                            <input class="setting-input" id="settingTimeout" value="30 min" style="width:100px">
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Change Password</div>
+                                <div class="setting-desc">Update your account password</div>
+                            </div>
+                            <button class="btn-secondary btn-sm" id="changePasswordBtn">Change</button>
+                        </div>
+                    </div>
+
+                    <!-- System -->
+                    <div class="settings-card">
+                        <h3>🖥️ System</h3>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Dark Mode</div>
+                                <div class="setting-desc">Toggle dark/light theme</div>
+                            </div>
+                            <div class="toggle active" data-setting="dark-mode"></div>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Real-time Updates</div>
+                                <div class="setting-desc">Live data refresh from IoT devices</div>
+                            </div>
+                            <div class="toggle active" data-setting="realtime"></div>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Data Refresh Rate</div>
+                                <div class="setting-desc">Interval for vitals polling</div>
+                            </div>
+                            <select class="setting-input" id="settingRefreshRate" style="width:120px">
+                                <option value="1000">1 sec</option>
+                                <option value="2000">2 sec</option>
+                                <option value="3000" selected>3 sec</option>
+                                <option value="5000">5 sec</option>
+                                <option value="10000">10 sec</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <div class="setting-label">Clear Local Data</div>
+                                <div class="setting-desc">Reset all stored data</div>
+                            </div>
+                            <button class="btn-danger btn-sm" id="clearDataBtn">Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===== ADD PATIENT MODAL ===== -->
+    <div class="modal-overlay" id="addPatientModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>➕ Add New Patient</h3>
+                <button class="modal-close" id="closePatientModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="patientNameInput">Full Name</label>
+                    <input type="text" id="patientNameInput" placeholder="Patient full name">
+                </div>
+                <div class="form-row-modal">
+                    <div class="input-group">
+                        <label for="patientAgeInput">Age</label>
+                        <input type="number" id="patientAgeInput" placeholder="Age" min="0" max="150">
+                    </div>
+                    <div class="input-group">
+                        <label for="patientGenderInput">Gender</label>
+                        <select id="patientGenderInput">
+                            <option value="" disabled selected>Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="patientConditionInput">Medical Condition</label>
+                    <input type="text" id="patientConditionInput" placeholder="Primary diagnosis">
+                </div>
+                <div class="input-group">
+                    <label for="patientPhoneInput">Contact Phone</label>
+                    <input type="tel" id="patientPhoneInput" placeholder="+91 XXXXX XXXXX">
+                </div>
+                <div class="input-group">
+                    <label for="patientBloodInput">Blood Group</label>
+                    <select id="patientBloodInput">
+                        <option value="" disabled selected>Select</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelPatientModal">Cancel</button>
+                <button class="btn-primary" id="savePatient">💾 Save & Record on Chain</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== REGISTER DEVICE MODAL ===== -->
+    <div class="modal-overlay" id="registerDeviceModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>📡 Register New Device</h3>
+                <button class="modal-close" id="closeDeviceModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="deviceNameInput">Device Name</label>
+                    <input type="text" id="deviceNameInput" placeholder="e.g. Heart Rate Monitor Pro">
+                </div>
+                <div class="form-row-modal">
+                    <div class="input-group">
+                        <label for="deviceTypeInput">Device Type</label>
+                        <select id="deviceTypeInput">
+                            <option value="" disabled selected>Select type</option>
+                            <option value="heart-monitor">Heart Rate Monitor</option>
+                            <option value="bp-monitor">Blood Pressure Monitor</option>
+                            <option value="oximeter">Pulse Oximeter</option>
+                            <option value="thermometer">Smart Thermometer</option>
+                            <option value="ecg">ECG Sensor</option>
+                            <option value="glucose">Glucose Monitor</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="devicePatientInput">Assign to Patient</label>
+                        <select id="devicePatientInput">
+                            <option value="N/A">Unassigned</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="deviceFirmwareInput">Firmware Version</label>
+                    <input type="text" id="deviceFirmwareInput" placeholder="e.g. v1.0.0">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelDeviceModal">Cancel</button>
+                <button class="btn-primary" id="saveDevice">📡 Register & Log on Chain</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CONFIRM DIALOG ===== -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h3 id="confirmTitle">⚠️ Confirm</h3>
+                <button class="modal-close" id="closeConfirmModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Are you sure?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="confirmCancel">Cancel</button>
+                <button class="btn-danger" id="confirmOk">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FORGOT PASSWORD MODAL ===== -->
+    <div class="modal-overlay" id="changePasswordModal">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h3>🔒 Change Password</h3>
+                <button class="modal-close" id="closeChangePassModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="currentPassInput">Current Password</label>
+                    <input type="password" id="currentPassInput" placeholder="Enter current password">
+                </div>
+                <div class="input-group">
+                    <label for="newPassInput">New Password</label>
+                    <input type="password" id="newPassInput" placeholder="Enter new password">
+                </div>
+                <div class="input-group">
+                    <label for="confirmNewPassInput">Confirm New Password</label>
+                    <input type="password" id="confirmNewPassInput" placeholder="Confirm new password">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelChangePass">Cancel</button>
+                <button class="btn-primary" id="saveNewPassword">🔒 Update Password</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== BOOK APPOINTMENT MODAL ===== -->
+    <div class="modal-overlay" id="bookAppointmentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>📅 Book Appointment</h3>
+                <button class="modal-close" id="closeApptModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="apptDoctor">Select Doctor</label>
+                    <select id="apptDoctor"></select>
+                </div>
+                <div class="form-row-modal">
+                    <div class="input-group">
+                        <label for="apptDate">Date</label>
+                        <input type="date" id="apptDate">
+                    </div>
+                    <div class="input-group">
+                        <label for="apptTime">Time</label>
+                        <input type="time" id="apptTime">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="apptType">Consultation Type</label>
+                    <select id="apptType">
+                        <option value="video">📹 Video Call</option>
+                        <option value="voice">📞 Voice Call</option>
+                        <option value="chat">💬 Chat</option>
+                        <option value="in-person">🏥 In-Person</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="apptNotes">Notes / Symptoms</label>
+                    <input type="text" id="apptNotes" placeholder="Describe your concern...">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelApptModal">Cancel</button>
+                <button class="btn-primary" id="saveAppointment">📅 Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== LOG ACTIVITY MODAL ===== -->
+    <div class="modal-overlay" id="logActivityModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>🏃 Log Activity</h3>
+                <button class="modal-close" id="closeActivityModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="activityType">Activity Type</label>
+                    <select id="activityType">
+                        <option value="walking">🚶 Walking</option>
+                        <option value="running">🏃 Running</option>
+                        <option value="cycling">🚴 Cycling</option>
+                        <option value="swimming">🏊 Swimming</option>
+                        <option value="yoga">🧘 Yoga</option>
+                        <option value="gym">🏋️ Gym / Weights</option>
+                        <option value="sports">⚽ Sports</option>
+                        <option value="water">💧 Water Intake</option>
+                        <option value="sleep">😴 Sleep</option>
+                        <option value="meditation">🧠 Meditation</option>
+                    </select>
+                </div>
+                <div class="form-row-modal">
+                    <div class="input-group">
+                        <label for="actDuration">Duration (min)</label>
+                        <input type="number" id="actDuration" placeholder="30" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="actSteps">Steps</label>
+                        <input type="number" id="actSteps" placeholder="0" min="0">
+                    </div>
+                </div>
+                <div class="form-row-modal">
+                    <div class="input-group">
+                        <label for="actCalories">Calories Burned</label>
+                        <input type="number" id="actCalories" placeholder="150" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="actIntensity">Intensity</label>
+                        <select id="actIntensity">
+                            <option value="light">Light</option>
+                            <option value="moderate" selected>Moderate</option>
+                            <option value="intense">Intense</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="actNotes">Notes</label>
+                    <input type="text" id="actNotes" placeholder="How did you feel?">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelActivityModal">Cancel</button>
+                <button class="btn-primary" id="saveActivity">✅ Log Activity</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ADD GOAL MODAL ===== -->
+    <div class="modal-overlay" id="addGoalModal">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h3>🎯 Add Health Goal</h3>
+                <button class="modal-close" id="closeGoalModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="goalCategory">Category</label>
+                    <select id="goalCategory">
+                        <option value="steps">🚶 Daily Steps</option>
+                        <option value="water">💧 Water Intake</option>
+                        <option value="exercise">🏃 Exercise Minutes</option>
+                        <option value="sleep">😴 Sleep Hours</option>
+                        <option value="weight">⚖️ Target Weight</option>
+                        <option value="calories">🔥 Calorie Limit</option>
+                        <option value="meditation">🧠 Meditation</option>
+                        <option value="custom">✏️ Custom</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="goalTarget">Target Value</label>
+                    <input type="text" id="goalTarget" placeholder="e.g. 10000 steps, 8 glasses...">
+                </div>
+                <div class="input-group">
+                    <label for="goalDeadline">Deadline</label>
+                    <input type="date" id="goalDeadline">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelGoalModal">Cancel</button>
+                <button class="btn-primary" id="saveGoal">🎯 Set Goal</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/blockchain.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
